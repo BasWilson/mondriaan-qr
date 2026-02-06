@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Mondriaan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>QR Mondriaan</h1>
+    <p class="subtitle">QR codes in the style of Piet Mondrian</p>
+  </header>
+
+  <main class="container">
+    <section class="panel controls">
+      <div class="control-group">
+        <label for="text-input">Text or URL</label>
+        <input type="text" id="text-input" placeholder="https://example.com" autocomplete="off">
+      </div>
+
+      <div class="control-group">
+        <label for="ec-level">Error Correction</label>
+        <select id="ec-level">
+          <option value="L">Low (7%)</option>
+          <option value="M" selected>Medium (15%)</option>
+          <option value="Q">Quartile (25%)</option>
+          <option value="H">High (30%)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="grid-weight">Grid Weight <span id="grid-weight-val" class="slider-val"></span></label>
+        <input type="range" id="grid-weight" min="2" max="12" value="8" step="1">
+      </div>
+
+      <div class="control-group">
+        <label for="color-density">Color Density <span id="color-density-val" class="slider-val"></span></label>
+        <input type="range" id="color-density" min="10" max="80" value="40" step="5">
+      </div>
+
+      <div class="button-row">
+        <button id="btn-generate" class="btn btn-primary">Generate</button>
+        <button id="btn-randomize" class="btn btn-secondary">Randomize</button>
+        <button id="btn-download" class="btn btn-secondary">Download SVG</button>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div id="preview">
+        <p class="placeholder">Enter text or a URL to generate a QR code</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/qrcode.min.js"></script>
+  <script src="js/mondrian-qr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
